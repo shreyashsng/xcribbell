@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>xcribbell - Next-Gen Drawing Game</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <!-- Background Elements -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    
+    <!-- Join Screen -->
+    <div id="join-screen" class="screen active">
+      <div class="glass-panel">
+        <h1 class="logo">xcribbell<span class="dot">.</span></h1>
+        <p class="subtitle">Real-time drawing & guessing</p>
+        
+        <form id="join-form">
+          <div class="input-group">
+            <input type="text" id="player-name" placeholder="Choose a nickname" required maxlength="12">
+          </div>
+          <div class="input-group">
+            <input type="text" id="room-id" placeholder="Room ID (4 chars)" maxlength="4" style="text-transform: uppercase;">
+            <span class="hint">Leave blank to create a new room</span>
+          </div>
+          <button type="submit" class="btn-primary">Play Now</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+      <!-- Top Bar -->
+      <header class="game-header glass-panel">
+        <div class="round-badge">
+          <span class="round-label">ROUND</span>
+          <span class="round-value" id="round-number-pill">1/3</span>
+        </div>
+        
+        <div class="timer-pill-container">
+          <div class="timer-pill">
+            <svg class="timer-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span id="time-left">0s</span>
+          </div>
+        </div>
+
+        <div id="hint-container" class="hint-container hidden">Waiting...</div>
+      </header>
+
+      <div class="game-content">
+        <!-- Player List -->
+        <aside class="player-list glass-panel">
+          <div class="panel-header">👥 PLAYERS (<span id="player-count">0</span>)</div>
+          <div id="player-list" class="player-items">
+            <!-- Players injected here -->
+          </div>
+        </aside>
+
+        <!-- Lobby View (visible in WAITING state) -->
+        <div id="lobby-view" class="lobby-container glass-panel">
+          <div class="lobby-card">
+            <div class="lobby-icon-circle">
+              <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h2>Waiting in Lobby</h2>
+            <p>Share the room code or invite link with other artists to start writing guesses together!</p>
+            
+            <div class="room-code-pill">
+              <span>Room Code: <strong id="lobby-room-code">----</strong></span>
+              <button id="btn-copy-code" class="btn-copy">Copy</button>
+            </div>
+            
+            <div class="lobby-action">
+              <button id="btn-start-game" class="btn-primary start-btn hidden">Start Game</button>
+              <div id="lobby-wait-message" class="wait-msg">Waiting for host to start the game...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Canvas Area (visible during active game) -->
+        <main class="canvas-container glass-panel hidden" id="canvas-area">
+          <div id="word-overlay" class="overlay hidden">
+            <h2 id="overlay-title">Choose a Word</h2>
+            <div id="word-options" class="word-options"></div>
+            <p id="overlay-sub"></p>
+          </div>
+
+          <canvas id="game-canvas" width="800" height="600"></canvas>
+          <div class="canvas-tools" id="canvas-tools">
+            <button id="tool-clear" class="btn-icon">🗑️ Clear</button>
+            <div class="colors" id="color-picker">
+              <!-- Colors injected by JS -->
+            </div>
+          </div>
+        </main>
+
+        <!-- Chat / Guess Area -->
+        <aside class="chat-area glass-panel">
+          <div class="panel-header"><span class="chat-status-dot"></span> CHAT & ACTIVITY</div>
+          <div class="chat-messages" id="chat-messages">
+            <div class="message system">Welcome to xcribbell!</div>
+          </div>
+          <form id="chat-form" class="chat-input">
+            <input type="text" id="chat-input" placeholder="Type your guess here..." autocomplete="off">
+          </form>
+        </aside>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
